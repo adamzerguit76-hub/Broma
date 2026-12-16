@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de seguridad - Simulación</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #202124;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: white;
+  width: 100%;
+  max-width: 470px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px #00000012;
+  text-align: center;
+}
+
+.brand {
+  color: #1769aa;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.icon {
+  font-size: 55px;
+  margin: 15px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+p {
+  color: #606770;
+  line-height: 1.6;
+}
+
+button {
+  background: #1769aa;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #10558d;
+}
+
+#scan, #result {
+  display: none;
+}
+
+.progress {
+  height: 9px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #1683d8;
+  transition: width 0.2s;
+}
+
+.disclaimer {
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">🛡️ Centro de seguridad</div>
+
+  <div id="start">
+    <div class="icon">⚠️</div>
+    <h1>Alerta de seguridad ficticia</h1>
+    <p>
+      Esta es una demostración educativa.
+      Puedes iniciar un análisis simulado
+      para descubrir cómo funcionan estas alertas.
+    </p>
+    <button onclick="startScan()">Iniciar análisis</button>
+  </div>
+
+  <div id="scan">
+    <div class="icon">🔍</div>
+    <h1>Analizando...</h1>
+    <p id="status">Preparando análisis de demostración...</p>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <p id="percentage">0%</p>
+  </div>
+
+  <div id="result">
+    <div class="icon">😂</div>
+    <h1>¡ERA UNA BROMA!</h1>
+    <p>
+      ¡Te ha gastado la broma Adam!
+    </p>
+    <p>
+      No tenías ningún virus.
+      Esto era una simulación educativa
+      para enseñarte cómo funcionan
+      las páginas de phishing.
+    </p>
+    <p>
+      No se ha recopilado ni guardado
+      ninguna información personal.
+    </p>
+    <h2>¡Un saludo de Adam!</h2>
+  </div>
+
+  <p class="disclaimer">
+    Simulación educativa independiente.
+    No es un servicio oficial de Microsoft.
+  </p>
+
+</div>
+
+<script>
+function startScan() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("scan").style.display = "block";
+
+  let progress = 0;
+
+  const messages = [
+    "Preparando análisis...",
+    "Comprobando archivos de demostración...",
+    "Analizando elementos ficticios...",
+    "Finalizando simulación..."
+  ];
+
+  const interval = setInterval(() => {
+    progress += 2;
+
+    document.getElementById("bar").style.width =
+      progress + "%";
+
+    document.getElementById("percentage").textContent =
+      progress + "%";
+
+    let index = Math.min(
+      Math.floor(progress / 25), 3
+    );
+
+    document.getElementById("status").textContent =
+      messages[index];
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        document.getElementById("scan").style.display = "none";
+        document.getElementById("result").style.display = "block";
+      }, 700);
+    }
+  }, 100);
+}
+</script>
+
+</body>
+</html>
